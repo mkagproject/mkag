@@ -1,0 +1,665 @@
+:root {
+--bg: #070d19;
+--bg-grad: radial-gradient(circle at 50% 0%, #132347 0%, #070d19 65%);
+--card: rgba(19, 30, 54, 0.85);
+--card-solid: #131e36;
+--card-hover: #1b2a4a;
+--border: rgba(56, 82, 138, 0.45);
+--accent: #3b82f6;
+--accent-2: #06b6d4;
+--accent-grad: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+--accent-glow: rgba(59, 130, 246, 0.35);
+--text: #f8fafc;
+--muted: #94a3b8;
+--success: #10b981;
+}
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); background-image: var(--bg-grad); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+.app { width: 100%; max-width: 540px; margin: 0 auto; padding-bottom: 48px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.back-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.back-btn:hover { background: var(--card-hover); border-color: var(--accent); }
+.back-btn.hidden { visibility: hidden; }
+.brand { font-weight: 800; font-size: 17px; color: #38bdf8; letter-spacing: 0.3px; }
+.step-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+.progress-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-bottom: 24px; }
+.progress-seg { height: 5px; border-radius: 99px; background: rgba(56, 82, 138, 0.35); transition: 0.3s; }
+.progress-seg.active { background: var(--accent-grad); box-shadow: 0 0 10px var(--accent-glow); }
+h1 { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.subtitle { color: var(--muted); font-size: 14px; line-height: 1.45; margin-bottom: 22px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 420px) { .grid-4 { grid-template-columns: repeat(3, 1fr); } }
+.tile { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 10px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; user-select: none; }
+.tile:hover { background: var(--card-hover); }
+.tile.selected { border-color: var(--accent); background: rgba(59, 130, 246, 0.16); box-shadow: 0 0 16px rgba(59, 130, 246, 0.2); }
+.tile .icon { font-size: 28px; }
+.tile .label { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.tile .desc { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.check-badge { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; background: var(--accent-grad); color: #fff; border-radius: 50%; font-size: 11px; display: none; align-items: center; justify-content: center; font-weight: bold; }
+.tile.selected .check-badge { display: flex; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; }
+.box-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); text-align: center; margin-bottom: 12px; font-weight: 700; }
+.counter-row { display: flex; align-items: center; justify-content: center; gap: 26px; margin-bottom: 10px; }
+.circle-btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: var(--card-hover); color: var(--text); font-size: 22px; cursor: pointer; }
+.big-num { font-size: 40px; font-weight: 800; color: #38bdf8; min-width: 44px; text-align: center; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; }
+.toggle { width: 52px; height: 28px; background: rgba(56, 82, 138, 0.5); border-radius: 99px; position: relative; cursor: pointer; transition: 0.25s; }
+.toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: #fff; border-radius: 50%; transition: 0.25s; }
+.toggle.on { background: var(--accent-grad); }
+.toggle.on::after { left: 27px; }
+.child-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.child-row:last-of-type { border-bottom: none; }
+.mini-ctrl { display: flex; align-items: center; gap: 10px; }
+.mini-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-weight: bold; }
+.del-btn { width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(239,68,68,0.18); color: #f87171; cursor: pointer; margin-left: 6px; font-weight: bold; }
+.add-child-btn { background: none; border: none; color: #38bdf8; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.info-banner { background: rgba(59, 130, 246, 0.12); border-left: 3px solid var(--accent); border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.45; margin-bottom: 18px; }
+.meal-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.meal-item:last-child { border-bottom: none; }
+.checkbox { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; }
+.meal-item.checked .checkbox { background: var(--accent-grad); border-color: transparent; }
+.meal-item.checked .checkbox::after { content: "✓"; color: #fff; font-weight: bold; font-size: 14px; }
+.budget-val { font-size: 42px; font-weight: 800; color: #38bdf8; text-align: center; margin: 6px 0 4px; }
+.budget-sub { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+.budget-tier { text-align: center; font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+.budget-tier-desc { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 6px; cursor: pointer; }
+.range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.good-box { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 16px; padding: 14px; margin-top: 18px; font-size: 13px; line-height: 1.45; }
+.swipe-card { background: linear-gradient(160deg, #1a294a 0%, #0d1629 100%); border: 1px solid var(--border); border-radius: 24px; padding: 30px 20px; text-align: center; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.swipe-emoji { font-size: 68px; }
+.swipe-title { font-size: 20px; font-weight: 700; }
+.swipe-kcal { font-size: 13px; color: var(--muted); }
+.swipe-actions { display: flex; justify-content: center; gap: 24px; margin-bottom: 10px; }
+.swipe-btn { width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 24px; cursor: pointer; }
+.btn-no { background: var(--card); color: #f87171; border: 1px solid var(--border); }
+.btn-yes { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 18px var(--accent-glow); }
+.section-cap { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin: 18px 0 10px; }
+.add-row { display: flex; gap: 8px; margin-top: 8px; }
+.text-input { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; color: var(--text); font-size: 14px; outline: none; }
+.plus-sq { width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-hover); color: var(--text); font-size: 22px; cursor: pointer; }
+.tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tag-chip { background: rgba(59,130,246,0.18); border: 1px solid var(--accent); color: #fff; padding: 6px 12px; border-radius: 99px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.cta-btn { width: 100%; background: var(--accent-grad); color: #fff; border: none; border-radius: 16px; padding: 16px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; box-shadow: 0 6px 20px var(--accent-glow); }
+.loader-wrap { text-align: center; padding: 36px 0; }
+.salad-circle { width: 88px; height: 88px; border-radius: 50%; background: rgba(59,130,246,0.16); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 42px; margin: 0 auto 20px; }
+.load-step { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); text-align: left; color: var(--muted); }
+.load-step:last-child { border-bottom: none; }
+.load-step.done { color: var(--text); font-weight: 600; }
+.load-step.curr { color: #38bdf8; font-weight: 600; }
+.dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.load-step.done .dot { background: var(--accent-grad); border-color: transparent; color: #fff; }
+.load-step.curr .dot { border-style: dashed; border-color: #38bdf8; animation: spin 2s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.sum-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 8px; text-align: center; }
+.sum-val { font-size: 17px; font-weight: 800; color: #38bdf8; margin-bottom: 3px; }
+.sum-lbl { font-size: 11px; color: var(--muted); }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab-btn { flex: 1; padding: 13px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 700; cursor: pointer; font-size: 14px; }
+.tab-btn.active { background: var(--accent-grad); color: #fff; border-color: transparent; }
+.day-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+.day-pill { padding: 8px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.day-pill.active { background: var(--accent); border-color: var(--accent); }
+.dish-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+.dish-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.dish-tag { font-size: 11px; text-transform: uppercase; color: #38bdf8; font-weight: 700; letter-spacing: 0.6px; }
+.dish-time { font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 99px; }
+.dish-name { font-size: 17px; font-weight: 700; margin: 4px 0 6px; }
+.dish-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+.recipe-toggle { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.recipe-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.55; color: #cbd5e1; }
+.ing-list { margin-bottom: 8px; color: #93c5fd; font-size: 12px; }
+.shop-cat { font-size: 12px; font-weight: 700; color: #38bdf8; text-transform: uppercase; margin: 14px 0 6px; letter-spacing: 0.6px; }
+.shop-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 14px; }
+.shop-row:last-child { border-bottom: none; }
+.shop-row.bought span { text-decoration: line-through; color: var(--muted); }
+
+
+
+const STORES = [
+{ id: 'magnit', name: 'Магнит', icon: '🏪', mult: 0.96 },
+{ id: 'pyaterochka', name: 'Пятёрочка', icon: '5️⃣', mult: 0.95 },
+{ id: 'dixy', name: 'Дикси', icon: '🟠', mult: 0.97 },
+{ id: 'chizhik', name: 'Чижик', icon: '🐤', mult: 0.85 },
+{ id: 'svetofor', name: 'Светофор', icon: '🚦', mult: 0.80 },
+{ id: 'perekrestok', name: 'Перекрёсток', icon: '🍀', mult: 1.05 },
+{ id: 'lenta', name: 'Лента', icon: '🌻', mult: 1.00 },
+{ id: 'auchan', name: 'Ашан', icon: '🦅', mult: 0.98 },
+{ id: 'metro', name: 'Метро', icon: 'Ⓜ️', mult: 1.02 },
+{ id: 'vkusvill', name: 'ВкусВилл', icon: '🥦', mult: 1.32 },
+{ id: 'azbuka', name: 'Азбука вкуса', icon: '🍏', mult: 1.65 },
+{ id: 'lavka', name: 'Яндекс Лавка', icon: '💙', mult: 1.22 },
+{ id: 'samokat', name: 'Самокат', icon: '🩷', mult: 1.20 }
+];
+const SWIPE_DISHES = [
+{ id: 'turkey', title: 'Индейка в сливочном соусе с грибами', kcal: 380, icon: '🥘', tags: ['meat', 'lactose', 'mushrooms'] },
+{ id: 'pasta', title: 'Паста с томатами, базиликом и моцареллой', kcal: 420, icon: '🍝', tags: ['gluten', 'lactose'] },
+{ id: 'salmon', title: 'Запечённый лосось с рисом и брокколи', kcal: 450, icon: '🐟', tags: ['fish'] },
+{ id: 'oatmeal', title: 'Овсяная каша с ягодами и орехами', kcal: 310, icon: '🥣', tags: ['gluten', 'nuts'] },
+{ id: 'buckwheat', title: 'Гречка с куриной грудкой и овощами', kcal: 390, icon: '🍗', tags: ['meat'] },
+{ id: 'bowl', title: 'Боул с нутом, авокадо и киноа', kcal: 360, icon: '🥗', tags: [] }
+];
+const ALLERGIES = [
+{ id: 'nuts', name: 'Орехи', icon: '🌰' },
+{ id: 'gluten', name: 'Глютен', icon: '🌾' },
+{ id: 'lactose', name: 'Лактоза', icon: '🥛' },
+{ id: 'peanut', name: 'Арахис', icon: '🥜' },
+{ id: 'seafood', name: 'Морепродукты', icon: '🦐' },
+{ id: 'eggs', name: 'Яйца', icon: '🥚' },
+{ id: 'honey', name: 'Мёд', icon: '🍯' },
+{ id: 'soy', name: 'Соя', icon: '🫘' },
+{ id: 'fish', name: 'Рыба', icon: '🐟' },
+{ id: 'citrus', name: 'Цитрусовые', icon: '🍊' },
+{ id: 'sesame', name: 'Кунжут', icon: '🥯' }
+];
+const DISLIKES = [
+{ id: 'mushrooms', name: 'Грибы', icon: '🍄' },
+{ id: 'onion', name: 'Лук', icon: '🧅' },
+{ id: 'garlic', name: 'Чеснок', icon: '🧄' },
+{ id: 'olives', name: 'Оливки', icon: '🫒' },
+{ id: 'eggplant', name: 'Баклажаны', icon: '🍆' },
+{ id: 'cilantro', name: 'Кинза', icon: '🌿' },
+{ id: 'spicy', name: 'Острое', icon: '🌶️' },
+{ id: 'sugar', name: 'Сахар', icon: '🍬' },
+{ id: 'pork', name: 'Свинина', icon: '🥓' },
+{ id: 'redmeat', name: 'Красное мясо', icon: '🥩' },
+{ id: 'caffeine', name: 'Кофеин', icon: '☕' },
+{ id: 'tofu', name: 'Тофу', icon: '🧊' }
+];
+const APPLIANCES = [
+{ id: 'stove', name: 'Плита', icon: '🔥' },
+{ id: 'oven', name: 'Духовка', icon: '🥧' },
+{ id: 'microwave', name: 'Микроволновка', icon: '📻' },
+{ id: 'multicooker', name: 'Мультиварка', icon: '🍲' },
+{ id: 'airfryer', name: 'Аэрогриль', icon: '🌀' },
+{ id: 'blender', name: 'Блендер', icon: '🥤' },
+{ id: 'steamer', name: 'Пароварка', icon: '♨️' },
+{ id: 'grillpan', name: 'Сковорода-гриль', icon: '🍳' }
+];
+const RECIPES_DB = {
+breakfast: [
+{
+name: 'Омлет с сыром и помидорами черри', kcal: 340, grams: 240, cookMin: 10,
+type: 'veg', app: ['stove', 'microwave', 'multicooker'], tags: ['eggs', 'lactose'],
+ings: [{ n: 'Яйцо куриное', g: 110, cat: 'Молочное и яйца', p: 28 }, { n: 'Сыр полутвёрдый', g: 30, cat: 'Молочное и яйца', p: 26 }, { n: 'Помидоры черри', g: 70, cat: 'Овощи и зелень', p: 24 }, { n: 'Молоко', g: 30, cat: 'Молочное и яйца', p: 5 }],
+text: 'Взбейте яйца с молоком, вылейте на разогретую сковороду или в форму для микроволновки, добавьте половинки черри и тёртый сыр. Готовьте 5–7 минут.'
+},
+{
+name: 'Овсяная каша с бананом и ягодами', kcal: 320, grams: 280, cookMin: 10,
+type: 'vegan', app: ['stove', 'microwave', 'multicooker'], tags: ['gluten'],
+ings: [{ n: 'Овсяные хлопья', g: 60, cat: 'Крупы и бакалея', p: 10 }, { n: 'Банан', g: 100, cat: 'Фрукты и ягоды', p: 16 }, { n: 'Ягоды замороженные', g: 50, cat: 'Фрукты и ягоды', p: 25 }],
+text: 'Залейте овсяные хлопья 200 мл воды или растительного молока, варите 7 минут на плите или 3 минуты в микроволновке, украсьте бананом и ягодами.'
+},
+{
+name: 'Творожная запеканка с изюмом', kcal: 360, grams: 220, cookMin: 25,
+type: 'veg', app: ['oven', 'multicooker', 'airfryer'], tags: ['lactose', 'eggs'],
+ings: [{ n: 'Творог 5%', g: 180, cat: 'Молочное и яйца', p: 68 }, { n: 'Яйцо куриное', g: 55, cat: 'Молочное и яйца', p: 14 }, { n: 'Изюм', g: 25, cat: 'Крупы и бакалея', p: 12 }],
+text: 'Смешайте творог, яйцо, 1 ст. л. манки или рисовой муки и изюм. Выпекайте в духовке, мультиварке или аэрогриле 20–25 минут при 180 °C.'
+},
+{
+name: 'Гречневая каша с яйцом и авокадо', kcal: 370, grams: 260, cookMin: 15,
+type: 'veg', app: ['stove', 'multicooker'], tags: ['eggs'],
+ings: [{ n: 'Гречка ядрица', g: 65, cat: 'Крупы и бакалея', p: 11 }, { n: 'Яйцо куриное', g: 55, cat: 'Молочное и яйца', p: 14 }, { n: 'Авокадо', g: 60, cat: 'Овощи и зелень', p: 45 }],
+text: 'Отварите гречку до готовности (15 мин), подавайте с варёным яйцом и ломтиками спелого авокадо.'
+},
+{
+name: 'Смузи-боул с бананом, шпинатом и овсянкой', kcal: 330, grams: 290, cookMin: 5,
+type: 'vegan', app: ['blender', 'microwave'], tags: [],
+ings: [{ n: 'Банан', g: 130, cat: 'Фрукты и ягоды', p: 21 }, { n: 'Шпинат свежий', g: 40, cat: 'Овощи и зелень', p: 22 }, { n: 'Овсяные хлопья', g: 45, cat: 'Крупы и бакалея', p: 8 }],
+text: 'Взбейте в блендере банан, шпинат, запаренные хлопья и 100 мл воды до кремовой текстуры.'
+}
+],
+lunch: [
+{
+name: 'Куриный суп с лапшой и морковью', kcal: 410, grams: 380, cookMin: 25,
+type: 'all', app: ['stove', 'multicooker'], tags: ['meat', 'gluten'],
+ings: [{ n: 'Филе куриной грудки', g: 130, cat: 'Мясо, птица и рыба', p: 52 }, { n: 'Картофель', g: 100, cat: 'Овощи и зелень', p: 8 }, { n: 'Морковь', g: 50, cat: 'Овощи и зелень', p: 5 }, { n: 'Лапша яичная', g: 40, cat: 'Крупы и бакалея', p: 12 }],
+text: 'Отварите куриное филе 15 минут, добавьте нарезанный картофель и морковь, за 6 минут до конца всыпьте лапшу.'
+},
+{
+name: 'Индейка запечённая с картофелем и брокколи', kcal: 470, grams: 350, cookMin: 25,
+type: 'all', app: ['oven', 'airfryer', 'multicooker', 'steamer'], tags: ['meat'],
+ings: [{ n: 'Филе индейки', g: 150, cat: 'Мясо, птица и рыба', p: 78 }, { n: 'Брокколи', g: 120, cat: 'Овощи и зелень', p: 38 }, { n: 'Картофель', g: 110, cat: 'Овощи и зелень', p: 9 }],
+text: 'Нарежьте индейку и картофель кусочками, добавьте соцветия брокколи, сбрызните маслом и готовьте 25 минут в духовке, аэрогриле или на пару.'
+},
+{
+name: 'Треска с рисом и стручковой фасолью', kcal: 430, grams: 340, cookMin: 20,
+type: 'pesc', app: ['stove', 'oven', 'steamer', 'multicooker'], tags: ['fish'],
+ings: [{ n: 'Филе трески', g: 150, cat: 'Мясо, птица и рыба', p: 85 }, { n: 'Рис круглозёрный', g: 65, cat: 'Крупы и бакалея', p: 12 }, { n: 'Стручковая фасоль', g: 100, cat: 'Овощи и зелень', p: 28 }],
+text: 'Отварите рис, параллельно приготовьте филе трески со стручковой фасолью на сковороде, в духовке или пароварке за 15–18 минут.'
+},
+{
+name: 'Овощной крем-суп с красной чечевицей', kcal: 390, grams: 370, cookMin: 20,
+type: 'vegan', app: ['stove', 'multicooker', 'blender'], tags: [],
+ings: [{ n: 'Чечевица красная', g: 75, cat: 'Крупы и бакалея', p: 22 }, { n: 'Морковь', g: 80, cat: 'Овощи и зелень', p: 8 }, { n: 'Картофель', g: 100, cat: 'Овощи и зелень', p: 8 }],
+text: 'Отварите чечевицу, морковь и картофель 15 минут до мягкости, при желании пробейте блендером в нежный крем-суп.'
+},
+{
+name: 'Гречка с куриным филе на гриле и овощами', kcal: 460, grams: 340, cookMin: 18,
+type: 'all', app: ['stove', 'grillpan', 'airfryer'], tags: ['meat'],
+ings: [{ n: 'Филе куриной грудки', g: 150, cat: 'Мясо, птица и рыба', p: 60 }, { n: 'Гречка ядрица', g: 65, cat: 'Крупы и бакалея', p: 11 }, { n: 'Кабачок', g: 100, cat: 'Овощи и зелень', p: 18 }],
+text: 'Обжарьте куриное филе и кружочки кабачка на сковороде-гриль или в аэрогриле по 6 минут с каждой стороны, подавайте с отварной гречкой.'
+}
+],
+dinner: [
+{
+name: 'Тёплый салат с куриной грудкой и огурцом', kcal: 340, grams: 300, cookMin: 12,
+type: 'all', app: ['stove', 'grillpan', 'airfryer', 'steamer'], tags: ['meat'],
+ings: [{ n: 'Филе куриной грудки', g: 130, cat: 'Мясо, птица и рыба', p: 52 }, { n: 'Огурец свежий', g: 110, cat: 'Овощи и зелень', p: 22 }, { n: 'Пекинская капуста', g: 80, cat: 'Овощи и зелень', p: 16 }],
+text: 'Быстро обжарьте или приготовьте на пару кусочки куриного филе (10 мин), смешайте со свежим огурцом, капустой и каплей оливкового масла.'
+},
+{
+name: 'Овощное рагу с белой фасолью', kcal: 330, grams: 320, cookMin: 15,
+type: 'vegan', app: ['stove', 'multicooker', 'microwave'], tags: [],
+ings: [{ n: 'Фасоль консервированная', g: 120, cat: 'Крупы и бакалея', p: 32 }, { n: 'Кабачок', g: 120, cat: 'Овощи и зелень', p: 22 }, { n: 'Перец болгарский', g: 80, cat: 'Овощи и зелень', p: 30 }],
+text: 'Тушите нарезанный кабачок и сладкий перец 10 минут, добавьте готовую фасоль и прогрейте ещё 4 минуты.'
+},
+{
+name: 'Минтай запечённый с томатами', kcal: 350, grams: 300, cookMin: 20,
+type: 'pesc', app: ['oven', 'airfryer', 'steamer', 'stove'], tags: ['fish'],
+ings: [{ n: 'Филе минтая', g: 160, cat: 'Мясо, птица и рыба', p: 64 }, { n: 'Помидоры свежие', g: 110, cat: 'Овощи и зелень', p: 28 }],
+text: 'Выложите филе минтая, сверху кружочки томатов и специи, готовьте 18–20 минут в духовке, аэрогриле или на пару.'
+},
+{
+name: 'Скрэмбл с зелёным горошком и шпинатом', kcal: 320, grams: 250, cookMin: 8,
+type: 'veg', app: ['stove', 'microwave'], tags: ['eggs'],
+ings: [{ n: 'Яйцо куриное', g: 110, cat: 'Молочное и яйца', p: 28 }, { n: 'Горошек зелёный', g: 70, cat: 'Овощи и зелень', p: 20 }, { n: 'Шпинат свежий', g: 40, cat: 'Овощи и зелень', p: 22 }],
+text: 'Прогрейте зелёный горошек и шпинат 2 минуты, влейте взбитые яйца и перемешивайте до нежной консистенции.'
+},
+{
+name: 'Гречневая лапша с овощами вок', kcal: 380, grams: 310, cookMin: 12,
+type: 'vegan', app: ['stove', 'grillpan'], tags: [],
+ings: [{ n: 'Лапша гречневая соба', g: 65, cat: 'Крупы и бакалея', p: 26 }, { n: 'Морковь', g: 70, cat: 'Овощи и зелень', p: 7 }, { n: 'Перец болгарский', g: 80, cat: 'Овощи и зелень', p: 30 }],
+text: 'Отварите лапшу 5 минут, быстро обжарьте соломку моркови и перца, соедините всё вместе.'
+}
+]
+};
+const STATE = {
+step: 1,
+store: 'perekrestok',
+adults: 1,
+hasKids: true,
+kids:,
+meals: { meB: true, meL: true, meD: true, famB: false, famL: false, famD: false },
+budget: 5000,
+gender: 'female',
+diet: 'all',
+swipeIdx: 0,
+liked: [],
+allergies: [],
+dislikes: [],
+customAvoidList: [],
+customInput: '',
+appliances: ['stove', 'oven'],
+resTab: 'menu',
+activeDay: 0,
+boughtItems: {}
+};
+function getTotalPeople() {
+return STATE.adults + (STATE.hasKids ? STATE.kids.length : 0);
+}
+function getPortionFactor() {
+const genderMult = STATE.gender === 'male' ? 1.15 : 1.0;
+return (STATE.adults * genderMult) + (STATE.hasKids ? STATE.kids.length * 0.65 : 0);
+}
+function getRecommendedBudget() {
+const base = STATE.adults * 2800 + (STATE.hasKids ? STATE.kids.length * 1900 : 0);
+const mult = STORES.find(s => s.id === STATE.store)?.mult || 1;
+return Math.round((base * mult) / 100) * 100;
+}
+function render() {
+const app = document.getElementById('app');
+if (STATE.step <= 9) {
+const stepNames = ['Магазин', 'Кто ест', 'Приёмы пищи', 'Бюджет', 'Пол', 'Тип питания', 'Вкусы', 'Ограничения', 'Кухня'];
+let segs = '';
+for (let i = 1; i <= 9; i++) {
+segs += <div class="progress-seg ${i <= STATE.step ? 'active' : ''}"></div>;
+}
+app.innerHTML = <div class="topbar"> <button class="back-btn ${STATE.step === 1 ? 'hidden' : ''}" onclick="prevStep()">‹</button> <div class="brand">Меню недели</div> <div style="width:40px"></div> </div> <div class="step-meta"> <span>${stepNames[STATE.step - 1]}</span> <span>Шаг ${STATE.step} из 9</span> </div> <div class="progress-bar">${segs}</div> <div id="step-content"></div>;
+renderStepContent();
+} else if (STATE.step === 10) {
+renderLoading();
+} else {
+renderResult();
+}
+}
+function renderStepContent() {
+const el = document.getElementById('step-content');
+if (STATE.step === 1) {
+el.innerHTML = `
+Где покупаешь продукты?
+Соберём меню из того, что есть на полках, и посчитаем цены корзины.
+${STORES.map(s => <div class="tile STATE.store === s.id ? 'selected' : ''" onclick="STATE.store='{s.id}'; render();"> <div class="check-badge">✓</div> <div class="icon">\${s.icon}</div> <div class="label">\${s.name}</div> </div>).join('')}
+
+Далее ›
+`;
+}
+else if (STATE.step === 2) {
+const total = getTotalPeople();
+const kidsHtml = STATE.hasKids ? <div class="box"> ${STATE.kids.map((age, idx) =>
+
+Ребёнок ${idx + 1}
+
+−
+${age} лет
++
+−
+
+
+).join('')} <button class="add-child-btn" onclick="addKid()"> <span style="background:var(--accent-grad);color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center">+</span> Добавить ребёнка </button> </div>  : '';
+el.innerHTML = `
+Кто будет кушать?
+Учтём состав семьи для точного расчёта порций и граммов.
+ВЗРОСЛЫЕ
+
+−
+${STATE.adults}
++
+
+Влияет на размер порций и объём закупки
+
+
+
+
+Есть дети?
+Порции меньше, меню мягче
+
+
+
+
+${kidsHtml}
+
+🍽️ Готовим на total {total === 1 ? 'человека' : (total < 5 ? 'человека' : 'человек')}
+
+Каждое блюдо — ${total} порции за одну готовку.
+
+Далее ›
+`;
+}
+else if (STATE.step === 3) {
+const anyFam = STATE.meals.famB || STATE.meals.famL || STATE.meals.famD;
+const item = (key, icon, title) => <div class="meal-item \${STATE.meals[key] ? 'checked' : ''}" onclick="STATE.meals['\({key}']=!STATE.meals['\){key}']; render();"> <div style="display:flex;align-items:center;gap:12px;font-weight:600"><span>icon</span><span>{title}</span></div> <div class="checkbox"></div> </div>;
+el.innerHTML = `
+Сколько приёмов пищи в день?
+Отметь, что готовишь только себе, а что — на всю семью.
+ТЫ
+
+${item('meB', '☕', 'Завтрак')}
+${item('meL', '🍜', 'Обед')}
+${item('meD', '🍽️', 'Ужин')}
+
+СЕМЬЯ
+
+${item('famB', '☕', 'Общие завтраки')}
+${item('famL', '🍜', 'Общие обеды')}
+${item('famD', '🍽️', 'Общие ужины')}
+
+
+${anyFam ? '👨‍👩‍👧‍👦 Скомбинируем твои личные приёмы пищи и общие семейные блюда.' : '⏰ Всё меню будет только на тебя — без общих блюд.'}
+
+Далее ›
+`;
+}
+else if (STATE.step === 4) {
+const people = getTotalPeople();
+const perPerson = Math.round(STATE.budget / people);
+const rec = getRecommendedBudget();
+let tier = 'Сбалансированно', tierDesc = 'Разнообразное меню с мясом, рыбой и свежими овощами';
+if (perPerson < 2600) { tier = 'Экономно'; tierDesc = 'Простые блюда, мясо несколько раз в неделю'; }
+else if (perPerson > 4500) { tier = 'Комфорт и деликатесы'; tierDesc = 'Рыба, индейка, ягоды и орехи каждый день'; }
+el.innerHTML = `
+Бюджет на неделю
+Не будем предлагать то, что в него не влезет.
+${STATE.budget.toLocaleString('ru-RU')} ₽
+≈ ${perPerson.toLocaleString('ru-RU')} ₽ на человека в неделю
+${tier}
+${tierDesc}
+
+
+3 000 ₽
+минимум на ${people} чел.
+30 000 ₽+
+
+
+✅ Хороший бюджет
+
+Ориентир для вашей семьи в выбранном магазине — около ${rec.toLocaleString('ru-RU')} ₽ в неделю.
+
+Далее ›
+`;
+}
+else if (STATE.step === 5) {
+el.innerHTML = `
+Какой у тебя пол?
+Нужен для расчёта дневной нормы калорий.
+👩
+Женский
+
+
+👨
+Мужской
+
+
+`;
+}
+else if (STATE.step === 6) {
+const diets = [
+{ id: 'all', name: 'Всеядный', desc: 'Ем всё', icon: '🥩' },
+{ id: 'pesc', name: 'Пескетарианец', desc: 'Рыба и морепродукты', icon: '🐟' },
+{ id: 'veg', name: 'Вегетарианец', desc: 'Без мяса и рыбы', icon: '🥗' },
+{ id: 'vegan', name: 'Веган', desc: 'Только растительное', icon: '🌱' }
+];
+el.innerHTML = `
+Какой у тебя тип питания?
+Это поможет подобрать подходящие блюда.
+${diets.map(d => <div class="tile STATE.diet === d.id ? 'selected' : ''" style="padding:26px 14px" onclick="STATE.diet='{d.id}'; nextStep();"> <div class="icon" style="font-size:40px">\${d.icon}</div> <div class="label" style="font-size:15px">\${d.name}</div> <div class="desc">\${d.desc}</div> </div>).join('')}
+
+`;
+}
+else if (STATE.step === 7) {
+const dish = SWIPE_DISHES[STATE.swipeIdx % SWIPE_DISHES.length];
+el.innerHTML = `
+Что тебе нравится?
+Нажми ♥ — нравится, ✕ — нет. Так мы соберём твою вкусовую карту.
+${dish.icon}
+${dish.title}
+${dish.kcal} ккал • порция
+
+
+✕
+♥
+
+\({Math.min(STATE.swipeIdx + 1, SWIPE_DISHES.length)} из \){SWIPE_DISHES.length}
+Далее ›
+`;
+}
+else if (STATE.step === 8) {
+el.innerHTML = `
+Ограничения
+Отметь всё, что не должно попасть в меню.
+АЛЛЕРГИИ
+
+${ALLERGIES.map(a => <div class="tile STATE.allergies.includes(a.id) ? 'selected' : ''" onclick="toggleArr(STATE.allergies, '{a.id}')"> <div class="check-badge">✓</div> <div class="icon" style="font-size:22px">\${a.icon}</div> <div class="label" style="font-size:11px">\${a.name}</div> </div>).join('')}
+
+НЕ ЛЮБЛЮ
+
+${DISLIKES.map(d => <div class="tile STATE.dislikes.includes(d.id) ? 'selected' : ''" onclick="toggleArr(STATE.dislikes, '{d.id}')"> <div class="check-badge">✓</div> <div class="icon" style="font-size:22px">\${d.icon}</div> <div class="label" style="font-size:11px">\${d.name}</div> </div>).join('')}
+
+ЧЕГО-ТО НЕ ХВАТАЕТ?
+
+
++
+
+
+${STATE.customAvoidList.map((t, idx) => <span class="tag-chip" onclick="STATE.customAvoidList.splice(idx,1); render();">🚫 {t} ✕</span>).join('')}
+
+Далее ›
+`;
+}
+else if (STATE.step === 9) {
+el.innerHTML = `
+Что есть на кухне?
+Отметь всё, чем реально готовишь. Рецепты подберём только под это.
+${APPLIANCES.map(ap => <div class="tile STATE.appliances.includes(ap.id) ? 'selected' : ''" style="padding:22px 12px" onclick="toggleArr(STATE.appliances, '{ap.id}')"> <div class="check-badge">✓</div> <div class="icon" style="font-size:36px">\${ap.icon}</div> <div class="label" style="font-size:15px">\${ap.name}</div> </div>).join('')}
+
+Посчитать рацион ›
+`;
+}
+}
+function nextStep() { STATE.step++; render(); window.scrollTo(0,0); }
+function prevStep() { if (STATE.step > 1) { STATE.step--; render(); } }
+function changeKidAge(idx, delta) { STATE.kids[idx] = Math.max(1, Math.min(17, STATE.kids[idx] + delta)); render(); }
+function removeKid(idx) { STATE.kids.splice(idx, 1); if (STATE.kids.length === 0) STATE.hasKids = false; render(); }
+function addKid() { STATE.kids.push(4); render(); }
+function toggleArr(arr, id) { const i = arr.indexOf(id); if (i === -1) arr.push(id); else arr.splice(i, 1); render(); }
+function addCustomAvoid() {
+const v = STATE.customInput.trim();
+if (v && !STATE.customAvoidList.includes(v)) { STATE.customAvoidList.push(v); STATE.customInput = ''; render(); }
+}
+function swipeDish(liked) {
+const dish = SWIPE_DISHES[STATE.swipeIdx % SWIPE_DISHES.length];
+if (liked && !STATE.liked.includes(dish.id)) STATE.liked.push(dish.id);
+STATE.swipeIdx++;
+if (STATE.swipeIdx >= SWIPE_DISHES.length) nextStep();
+else render();
+}
+function startGeneration() {
+if (STATE.appliances.length === 0) STATE.appliances = ['stove'];
+STATE.step = 10;
+render();
+}
+function renderLoading() {
+const app = document.getElementById('app');
+const steps = [
+'Сверяем твои настройки',
+'Подбираем блюда под кухню и технику',
+'Считаем корзину по ценам магазина',
+'Рацион готов'
+];
+let stage = 0;
+function drawStage() {
+app.innerHTML = `
+
+🥗
+Почти готово...
+Составляем список покупок и расчёт готовки
+${steps.map((s, idx) => {
+const cls = idx < stage ? 'done' : (idx === stage ? 'curr' : '');
+return <div class="load-step \${cls}"><div class="dot">idx < stage ? '✓' : ''</div><div>{s}</div></div>;
+}).join('')}
+
+
+`;
+}
+drawStage();
+const timer = setInterval(() => {
+stage++;
+if (stage < steps.length) drawStage();
+else { clearInterval(timer); setTimeout(() => { STATE.step = 11; render(); }, 450); }
+}, 600);
+}
+function filterDishes(list) {
+const blocked = [...STATE.allergies, ...STATE.dislikes];
+const filtered = list.filter(d => {
+if (STATE.diet === 'vegan' && d.type !== 'vegan') return false;
+if (STATE.diet === 'veg' && (d.type === 'all' || d.type === 'pesc')) return false;
+if (STATE.diet === 'pesc' && d.type === 'all') return false;
+if (d.tags.some(t => blocked.includes(t))) return false;
+if (STATE.customAvoidList.some(word => d.name.toLowerCase().includes(word.toLowerCase()) || d.ings.some(i => i.n.toLowerCase().includes(word.toLowerCase())))) return false;
+return d.app.some(a => STATE.appliances.includes(a));
+});
+return filtered.length ? filtered : list;
+}
+function formatWeight(grams) {
+if (grams >= 1000) return ${(grams / 1000).toFixed(2).replace(/\.?0+$/, '')} кг;
+return ${Math.round(grams)} г;
+}
+function renderResult() {
+const app = document.getElementById('app');
+const storeObj = STORES.find(s => s.id === STATE.store);
+const factor = getPortionFactor();
+const kcalMult = STATE.gender === 'male' ? 1.18 : 1.0;
+const bList = filterDishes(RECIPES_DB.breakfast);
+const lList = filterDishes(RECIPES_DB.lunch);
+const dList = filterDishes(RECIPES_DB.dinner);
+const hasB = STATE.meals.meB || STATE.meals.famB;
+const hasL = STATE.meals.meL || STATE.meals.famL;
+const hasD = STATE.meals.meD || STATE.meals.famD;
+const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+let totalCookMinWeek = 0;
+let dailyKcalSum = 0;
+const productMap = {};
+const weekPlan = days.map((dayName, i) => {
+const b = hasB ? bList[i % bList.length] : null;
+const l = hasL ? lList[i % lList.length] : null;
+const d = hasD ? dList[i % dList.length] : null;
+[b, l, d].forEach(dish => {
+if (!dish) return;
+totalCookMinWeek += dish.cookMin;
+if (i === 0) dailyKcalSum += Math.round(dish.kcal * kcalMult);
+dish.ings.forEach(ing => {
+if (!productMap[ing.n]) productMap[ing.n] = { name: ing.n, cat: ing.cat, grams: 0, price: 0 };
+productMap[ing.n].grams += ing.g * factor;
+productMap[ing.n].price += ing.p * factor * storeObj.mult;
+});
+});
+return { dayName, breakfast: b, lunch: l, dinner: d };
+});
+const shopItems = Object.values(productMap).map(item => ({
+...item,
+price: Math.round(item.price)
+}));
+const totalBasket = shopItems.reduce((acc, x) => acc + x.price, 0);
+const cookHours = Math.floor(totalCookMinWeek / 60);
+const cookMins = totalCookMinWeek % 60;
+const cookTimeText = cookHours > 0 ? ${cookHours} ч ${cookMins} мин : ${cookMins} мин;
+let contentHtml = '';
+if (STATE.resTab === 'menu') {
+const cur = weekPlan[STATE.activeDay];
+const renderMealCard = (label, dish) => {
+if (!dish) return '';
+const kcal = Math.round(dish.kcal * kcalMult);
+const portionG = Math.round(dish.grams * kcalMult);
+const totalG = Math.round(dish.grams * factor);
+const ingsStr = dish.ings.map(ing => ${ing.n} — ${formatWeight(ing.g * factor)}).join(', ');
+return <div class="dish-card"> <div class="dish-header"> <div class="dish-tag">${label}</div> <div class="dish-time">⏱ ${dish.cookMin} мин</div> </div> <div class="dish-name">${dish.name}</div> <div class="dish-meta"> 🔥 <strong>${kcal} ккал</strong> (порция ${portionG} г) • 🍲 Всего на ${getTotalPeople()} чел.: <strong>${formatWeight(totalG)}</strong> </div> <button class="recipe-toggle" onclick="const b=this.nextElementSibling; b.style.display=b.style.display==='block'?'none':'block';">📖 Продукты в граммах и рецепт</button> <div class="recipe-body"> <div class="ing-list"><strong>Продукты на ${getTotalPeople()} чел.:</strong> ${ingsStr}</div> <div>${dish.text}</div> </div> </div>;
+};
+contentHtml = <div class="day-pills"> ${days.map((d, i) =>{d}).join('')} </div> ${renderMealCard('Завтрак', cur.breakfast)} ${renderMealCard('Обед', cur.lunch)} ${renderMealCard('Ужин', cur.dinner)} ;
+} else {
+const categories = [...new Set(shopItems.map(i => i.cat))];
+contentHtml = <div class="box"> <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid var(--border)"> <div> <div style="font-size:12px;color:var(--muted)">Корзина в сети <strong>${storeObj.name}</strong></div> <div style="font-size:24px;font-weight:800;color:#38bdf8">≈ ${totalBasket.toLocaleString('ru-RU')} ₽</div> </div> <div style="font-size:12px;color:${totalBasket <= STATE.budget ? '#34d399' : '#fbbf24'};text-align:right"> ${totalBasket <= STATE.budget ? '✅ В рамках бюджета' : '⚠️ Чуть выше лимита'}<br> Ваш лимит: ${STATE.budget.toLocaleString('ru-RU')} ₽ </div> </div> ${categories.map(cat =>
+\({cat}</div>\){shopItems.filter(i => i.cat === cat).map(item => {
+const key = item.name;
+return <div class="shop-row ${STATE.boughtItems[key] ? 'bought' : ''}" onclick="STATE.boughtItems['${key}']=!STATE.boughtItems['${key}']; render();"> <span>${item.name} — <strong>${formatWeight(item.grams)}</strong></span> <span style="color:#93c5fd;font-weight:600">~${item.price} ₽</span> </div>;
+}).join('')}
+).join('')} </div> ;
+}
+app.innerHTML = `
+
+↺
+Бесплатный рацион
+
+
+Твой план на 7 дней
+Магазин: storeObj.name • Семья: {getTotalPeople()} чел.
+~${dailyKcalSum}
+ккал / день
+
+
+${cookTimeText}
+готовки в неделю
+
+
+${totalBasket.toLocaleString('ru-RU')} ₽
+продукты на 7 дн.
+
+🍽️ Блюда и рецепты
+🛒 Продукты в граммах
+
+${contentHtml}
+`;
+}
+render();
